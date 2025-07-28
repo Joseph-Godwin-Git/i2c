@@ -73,6 +73,9 @@ I2C::TransmissionStatus I2C::start(MasterMode mode)
 
 I2C::TransmissionStatus I2C::sendAddress(uint8_t address)
 {
+
+    address = address<<1;
+    
     I2C::TransmissionStatus status = I2C::TransmissionStatus::ERROR;
 
     TWDR = address + static_cast<uint8_t>(masterMode);

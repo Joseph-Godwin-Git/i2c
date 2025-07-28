@@ -107,7 +107,7 @@ I2C::TransmissionStatus I2C::sendByte(uint8_t byte)
     I2C::TransmissionStatus status = I2C::TransmissionStatus::ERROR;
 
     TWDR = byte;
-    TWCR |= (1<<TWINT); // Clear interrupt flag
+    TWCR = (1 << TWINT | 1 << TWEN); // Clear interrupt flag
 
     /* Wait until start is transmitted */
     if(!I2C::waitForTWINT())
